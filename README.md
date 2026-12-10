@@ -4,6 +4,13 @@ ERP Developer and Automation Engineer. I build SAP and RPA automations that run 
 
 **Portfolio:** https://portfolio-lay-ya-alpha.vercel.app/ | **Code:** [Portfoliolayya](https://github.com/LayKanokporn/Portfoliolayya)
 
+## Featured
+
+- [sunrise-admin](https://github.com/LayKanokporn/sunrise-admin): React + TanStack Query + LINE LIFF order dashboard used daily by a cafe team. TypeScript lib layer, Vitest tests, GitHub Actions CI.
+- [sunrise-cake-mini-app](https://github.com/LayKanokporn/sunrise-cake-mini-app): LINE Mini App for customers (React, Vite).
+- [kaija-dashboard](https://github.com/LayKanokporn/kaija-dashboard): sales, expense and stock back-office (React 19, TanStack Query).
+- [Portfoliolayya](https://github.com/LayKanokporn/Portfoliolayya): this portfolio (Next.js 15, TypeScript, Tailwind 4).
+
 ## What I work on
 
 - **SAP S/4HANA:** market-rate maintenance, bank guarantee alerts, goods receipt, mass sales orders
@@ -20,7 +27,7 @@ ERP Developer and Automation Engineer. I build SAP and RPA automations that run 
 
 ## Tech
 
-`SAP S/4HANA` `UiPath` `Power Automate` `AI Builder` `Python` `TypeScript` `Next.js` `Google Apps Script` `LINE Messaging API`
+`React` `TypeScript` `TanStack Query` `Vitest` `GitHub Actions` `SAP S/4HANA` `UiPath` `Power Automate` `AI Builder` `Python` `TypeScript` `Next.js` `Google Apps Script` `LINE Messaging API`
 
 ## Now
 
