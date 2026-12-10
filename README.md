@@ -2,35 +2,43 @@
 
 Automation and integration engineer. I connect systems through **Python and APIs**: signed REST calls, webhooks, retries, and logs you can trust. SAP and RPA are where most of it runs in production.
 
-**Portfolio:** https://portfolio-lay-ya-alpha.vercel.app/ | **Code:** [Portfoliolayya](https://github.com/LayKanokporn/Portfoliolayya)
+**Portfolio:** https://portfolio-lay-ya-alpha.vercel.app/ | **Site code:** [Portfoliolayya](https://github.com/LayKanokporn/Portfoliolayya)
 
-## Python and API work
+## Python and API repos (open source, tested, CI)
 
-| Project | What it does |
-|---|---|
-| Multi-source inventory sync | HMAC-signed REST sync every 10 minutes, retry with a dead-letter queue, alerts on failure. Zero overselling incidents, 99.9% reliability |
-| LINE bot suite | Async webhook that replies 200 first, idempotent dedup cache, deferred queue for OCR jobs. 16 weeks in daily use, p95 under 1.5s, zero silent failures |
-| Float earned report | OCR + LLM extraction that ends in an SAP-ready CSV |
-| Traffic detection | YOLOv5 + OCR + GPS computer-vision pipeline |
-| Pill dispenser backend | C# REST API between an IoT device and PostgreSQL |
-| [sunrise-admin](https://github.com/LayKanokporn/sunrise-admin) | React client over a REST-style Apps Script API, with typed API layer, tests and CI |
+Production work is under NDA, so these are clean-room versions written from scratch with invented data. Each one documents its limits.
 
-How I build API integrations:
+| Repo | What it shows | Tests |
+|---|---|---|
+| [inventory-hmac-sync](https://github.com/LayKanokporn/inventory-hmac-sync) | FastAPI service with HMAC-signed requests, replay protection, idempotent retries, and race-safe stock updates (20 threads, 10 units, exactly 10 sold) | 35 |
+| [llm-code-review-action](https://github.com/LayKanokporn/llm-code-review-action) | GitHub Action for advisory LLM review of pull requests: secret redaction, prompt-injection guards, findings validated against the real diff. Not yet run against the live API (stated in the README) | 63 |
+| [batch-receipt-processor](https://github.com/LayKanokporn/batch-receipt-processor) | Batch robot pattern: retry with backoff, per-row checkpoint so a crash never sends twice, review folder, run summary | 15 |
+| [payment-advice-pipeline](https://github.com/LayKanokporn/payment-advice-pipeline) | OCR confidence gate and validation, exactly-once posting; doubtful items go to a human | 12 |
+| [pill-adherence-sql](https://github.com/LayKanokporn/pill-adherence-sql) | SQL data layer: adherence, stock and sensor queries with a guarded dose life cycle (tested on SQLite) | 19 |
+
+## Web apps
+
+- [sunrise-admin](https://github.com/LayKanokporn/sunrise-admin): React + TanStack Query + LINE LIFF dashboard used daily by a cafe team. TypeScript API layer, Vitest tests, GitHub Actions CI.
+- [sunrise-cake-mini-app](https://github.com/LayKanokporn/sunrise-cake-mini-app): LINE Mini App for customers (React, Vite).
+- [kaija-dashboard](https://github.com/LayKanokporn/kaija-dashboard): sales, expense and stock back-office (React 19, TanStack Query).
+- [Portfoliolayya](https://github.com/LayKanokporn/Portfoliolayya): my portfolio site (Next.js 15, TypeScript, Tailwind 4).
+
+## In production (details on my portfolio)
+
+- Multi-source inventory sync: HMAC-signed REST, retry with dead-letter queue. Zero overselling incidents, 99.9% reliability
+- LINE bot suite: reply-200-first webhook, idempotent dedup, deferred OCR queue. 16 weeks in daily use, p95 under 1.5s, zero silent failures
+- SAP and RPA automations at enterprise scale, with structured logging and audit trails
+
+## How I build API integrations
 
 1. Authenticate properly (HMAC signatures, tokens), never rely on a hidden URL
 2. Make calls idempotent and retry with backoff, park failures in a queue
 3. Log every request with timestamp, level, function and params, so a failure explains itself
-
-## Featured repos
-
-- [sunrise-admin](https://github.com/LayKanokporn/sunrise-admin): React + TanStack Query + LINE LIFF dashboard used daily by a cafe team. TypeScript API layer, 25 Vitest tests, GitHub Actions CI.
-- [sunrise-cake-mini-app](https://github.com/LayKanokporn/sunrise-cake-mini-app): LINE Mini App for customers (React, Vite).
-- [kaija-dashboard](https://github.com/LayKanokporn/kaija-dashboard): sales, expense and stock back-office (React 19, TanStack Query).
-- [Portfoliolayya](https://github.com/LayKanokporn/Portfoliolayya): this portfolio (Next.js 15, TypeScript, Tailwind 4).
+4. Break the code on purpose and confirm a test fails, before trusting the tests
 
 ## Tech
 
-**Python:** `Python` `Pandas` `FastAPI` `Pydantic` `pytest` `requests / httpx` `asyncio`
+**Python:** `Python` `Pandas` `FastAPI` `Pydantic` `pytest` `requests / httpx` `asyncio` `SQL`
 
 **APIs:** `REST / JSON` `HMAC auth` `Webhooks` `LINE Messaging API` `Claude API` `OpenAI API` `Google Apps Script`
 
